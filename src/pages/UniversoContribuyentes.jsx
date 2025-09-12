@@ -71,6 +71,10 @@ const UniversoContribuyentes = () => {
         selectedRows={selectedRows}
         onSelectRow={toggleRow}
         onSelectAll={selectAll}
+        onEdit={(row) => {
+          setEditModalOpen(true)
+          console.log("Editando fila:", row)
+        }}
       />
 
       <Pagination

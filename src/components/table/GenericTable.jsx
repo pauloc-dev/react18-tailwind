@@ -1,9 +1,9 @@
 import {
-  Table, TableHead, TableBody, TableRow, TableCell,
-  Checkbox
+  Table, TableHead, TableBody, TableRow, TableCell, Checkbox, IconButton
 } from '@mui/material'
+import { Visibility, Edit, Delete } from '@mui/icons-material'
 
-const GenericTable = ({ columns, rows, selectedRows, onSelectRow, onSelectAll }) => {
+const GenericTable = ({ columns, rows, selectedRows, onSelectRow, onSelectAll, onEdit }) => {
   const allSelected = rows.length > 0 && selectedRows.length === rows.length
   const indeterminate = selectedRows.length > 0 && selectedRows.length < rows.length
 
@@ -24,6 +24,7 @@ const GenericTable = ({ columns, rows, selectedRows, onSelectRow, onSelectAll })
               {col.headerName}
             </TableCell>
           ))}
+          <TableCell align="center" colSpan={3}>Acciones</TableCell>
         </TableRow>
       </TableHead>
 
@@ -42,6 +43,17 @@ const GenericTable = ({ columns, rows, selectedRows, onSelectRow, onSelectAll })
                 {row[col.field]}
               </TableCell>
             ))}
+
+            {/* Acciones */}
+            <TableCell align="center">
+              <IconButton size="small"><Visibility /></IconButton>
+            </TableCell>
+            <TableCell align="center">
+              <IconButton size="small" onClick={() => onEdit(row)}><Edit /></IconButton>
+            </TableCell>
+            <TableCell align="center">
+              <IconButton size="small"><Delete /></IconButton>
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
