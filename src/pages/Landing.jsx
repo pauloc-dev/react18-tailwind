@@ -1,6 +1,16 @@
 import { useNavigate } from "react-router-dom"
 import Header from "../components/Header"
-import { AltaContribuyentesIcon, FiscalizacionIcon, SeleccionCandidatosIcon, TablerosIcon } from "../icons"
+import IconTile from "../icons/IconTile";
+import {
+  AltaInconsistenciasIcon,
+  SeleccionCandidatosIcon,
+  GenerarExpedientesIcon,
+  FiscalizacionIcon,
+  GestionarCargosIcon,
+  AprobacionesIcon,
+  SeguimientoInspeccionesIcon,
+  TablerosIcon
+} from "../icons";
 
 const Landing = () => {
   const navigate = useNavigate()
@@ -10,7 +20,7 @@ const Landing = () => {
     {
       id: "universo",
       title: "Universo Contribuyentes",
-      icon: <AltaContribuyentesIcon className="w-12 h-12 text-green-600 mb-3" />,
+      icon: <AltaInconsistenciasIcon className="w-12 h-12 text-green-600 mb-3" />,
       route: "/universo-contribuyentes",
     },
     {
@@ -30,6 +40,30 @@ const Landing = () => {
         title: "Selección de Candidatos",
         icon: <SeleccionCandidatosIcon className="w-12 h-12 text-yellow-600 mb-3" />,
         route: "/seleccion-candidatos",
+    },
+    {
+        id: "expedientes",
+        title: "Generar Expedientes",
+        icon: <GenerarExpedientesIcon className="w-12 h-12 text-purple-600 mb-3" />,
+        route: "/generar-expedientes",
+    },
+    {
+        id: "gestionar-cargos",
+        title: "Gestionar Cargos",
+        icon: <GestionarCargosIcon className="w-12 h-12 text-pink-600 mb-3" />,
+        route: "/gestionar-cargos",
+    },
+    {
+        id: "aprobaciones",
+        title: "Aprobaciones",
+        icon: <AprobacionesIcon className="w-12 h-12 text-indigo-600 mb-3" />,
+        route: "/aprobaciones",
+    },
+    {
+        id: "seguimiento-inspecciones",
+        title: "Seguimiento de Inspecciones",
+        icon: <SeguimientoInspeccionesIcon className="w-12 h-12 text-teal-600 mb-3" />,
+        route: "/seguimiento-inspecciones",
     },
     // Agregá más cards según sea necesario
   ]

@@ -1,0 +1,55 @@
+:root {
+  --agip-accent: #15b8a6;
+  --agip-accent-10: color-mix(in srgb, var(--agip-accent) 10%, white);
+  --agip-text: #1f2a37;
+  --agip-stroke: #334155;
+  --agip-border: #e5e7eb;
+}
+
+.agip-tile {
+  appearance: none;
+  border: 1px solid var(--agip-border);
+  border-radius: 12px;
+  background: #fff;
+  padding: 18px 16px 14px;
+  width: 184px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  text-align: center;
+}
+
+.agip-tile:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--agip-accent) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.agip-tile__iconWrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--agip-stroke);
+  background: var(--agip-accent-10);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.agip-tile__title {
+  font: 500 13px/1.2 ui-sans-serif, system-ui, "Segoe UI", Roboto, Inter, Arial;
+  color: var(--agip-text);
+}
+
+.agip-tile:hover {
+  background: color-mix(in srgb, var(--agip-accent) 8%, #fff);
+  border-color: color-mix(in srgb, var(--agip-accent) 35%, var(--agip-border));
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.agip-tile:hover .agip-tile__iconWrap {
+  background: var(--agip-accent);
+  color: #fff;
+}
